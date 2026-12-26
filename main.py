@@ -15,7 +15,7 @@ dp = Dispatcher()
 
 @dp.message(Command("start"))
 async def start(message:Message):
-    await message.answer("Hello")
+    await message.answer(f"Hello {message.from_user.first_name}")
 
 @dp.message()
 async def text(message:Message):
