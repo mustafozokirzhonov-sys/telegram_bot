@@ -1,3 +1,5 @@
+from email import message
+
 import aiogram
 from aiogram import Bot , Dispatcher
 from aiogram.filters import Command
@@ -21,6 +23,11 @@ async def start(message:Message):
 async def text(message:Message):
     await message.answer(f"i will show this {message.text} on the screen")
 
+@dp.message(Command("about"))
+async def about(message:Message):
+    await message.answer("🤖 Привет! \nЯ умный бот-помощник, который передаёт ваши сообщения роботу. \nПросто отправьте мне текст, и он будет доставлен!")
+
+
 async def main():
     print("hello")
     await dp.start_polling(bot)
@@ -28,4 +35,3 @@ async def main():
 
 if __name__ == '__main__':
     asyncio.run(main())
-
